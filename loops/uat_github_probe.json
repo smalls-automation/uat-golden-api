@@ -1,0 +1,41 @@
+{
+  "name": "uat_github_probe",
+  "description": "Observer loop synced directly from GitHub repo",
+  "execution_mode": "observer",
+  "graph": {
+    "entry_node": "action:http_health_probe@1",
+    "nodes": [
+      "action:http_health_probe@1",
+      "action:raise_attention@1"
+    ],
+    "edges": [
+      {
+        "source": "action:http_health_probe@1",
+        "target": "END",
+        "condition": {
+          "op": "is_null",
+          "field": "error"
+        }
+      },
+      {
+        "source": "action:http_health_probe@1",
+        "target": "action:raise_attention@1",
+        "condition": {
+          "op": "is_not_null",
+          "field": "error"
+        }
+      },
+      {
+        "source": "action:raise_attention@1",
+        "target": "END",
+        "condition": {
+          "always": true
+        }
+      }
+    ],
+    "execution_mode": "observer"
+  },
+  "outputs": [
+    "error"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "uat-ops-bundle",
+  "version": "1.1.0",
+  "description": "GitHub-synced ops plugin bundle for multi-repo health probes"
+}

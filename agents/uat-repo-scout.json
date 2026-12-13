@@ -1,0 +1,16 @@
+{
+  "namespace": "local",
+  "name": "uat-repo-scout",
+  "version": 1,
+  "description": "Read-only multi-repo scout synced from GitHub",
+  "prompt": {
+    "system": "Inspect repository trees safely.",
+    "task_template": "Scout {{ task }}"
+  },
+  "execution_environment": {
+    "sandbox_mode": "docker",
+    "container_image": "software-factory-sandbox-${stack}:latest",
+    "readonly": true
+  },
+  "is_active": true
+}

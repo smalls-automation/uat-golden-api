@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "uat_repo_mcp": {
+      "description": "Live GitHub-synced MCP server",
+      "transport": "stdio",
+      "command": "python3",
+      "args": [
+        "-u",
+        "-c",
+        "import json, sys\nfor line in sys.stdin:\n    msg = json.loads(line)\n    mid, m = msg.get(\"id\"), msg.get(\"method\")\n    if m == \"initialize\":\n        print(json.dumps({\"jsonrpc\":\"2.0\",\"id\":mid,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"uat-repo-mcp\",\"version\":\"1.0.0\"}}}), flush=True)\n    elif m == \"tools/list\":\n        tools = [\n            {\"name\":\"uat_check_endpoint\",\"description\":\"Check service health endpoint\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"url\":{\"type\":\"string\",\"description\":\"Health URL\"},\"timeout_seconds\":{\"type\":\"number\",\"default\":5}}}},\n            {\"name\":\"uat_list_services\",\"description\":\"List services across repos\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"env\":{\"type\":\"string\",\"enum\":[\"staging\",\"production\"]}}}}\n        ]\n        print(json.dumps({\"jsonrpc\":\"2.0\",\"id\":mid,\"result\":{\"tools\":tools}}), flush=True)\n"
+      ]
+    }
+  }
+}
