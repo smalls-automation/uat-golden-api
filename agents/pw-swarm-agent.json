@@ -1,0 +1,40 @@
+{
+  "namespace": "local",
+  "name": "pw-swarm-agent",
+  "version": 1,
+  "description": "Scoped implementation agent following repository conventions",
+  "prompt": {
+    "system": "Implement the requested task cleanly with focused helpers and unit tests.",
+    "task_template": "Complete task:\n{{ task }}"
+  },
+  "params": [],
+  "model_binding": {
+    "model": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M",
+    "provider": "local-llama",
+    "provider_id": "local-llama"
+  },
+  "skills": {
+    "plugins": [
+      "uat-ops-bundle"
+    ],
+    "mcp_servers": [
+      "uat_repo_mcp"
+    ],
+    "attached_skills": [
+      "uat-multi-repo-triage"
+    ],
+    "attached_prompts": [
+      "uat-cross-repo-review"
+    ]
+  },
+  "output_contract": null,
+  "execution_environment": {
+    "readonly": true,
+    "sandbox_mode": "docker",
+    "container_image": "software-factory-sandbox-${stack}:latest"
+  },
+  "derived_from": {
+    "source": "calm-studio"
+  },
+  "is_active": true
+}
