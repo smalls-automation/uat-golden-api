@@ -31,3 +31,5 @@ main.py      ← app creation and router registration
 ## Boundaries
 - Do not modify `alembic/`, `.github/`, `Dockerfile`, or `docker-compose.yml`
 - Do not add dependencies to `requirements.txt` without explicit instruction
+
+<!-- wave3-harness-guardrail-uat -->
